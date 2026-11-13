@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+build/
+*.elf
+*.bin
+*.map
+*.o
+*.obj
+*.pyc
+__pycache__/
