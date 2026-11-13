@@ -1,0 +1,57 @@
+# RoboMEK RC car roadmap
+
+Baseline: **13 November 2026**. Target: working car before Christmas 2026.
+
+## Completed and verified
+
+- [x] Two ESP32-S3 boards configured with ESP-NOW
+- [x] Two analog joystick modules connected to transmitter, active axes X4 and Y2
+- [x] Normalized steering and throttle −100..100 with ±10 dead zone
+- [x] Receiver packet validation and latest-packet FreeRTOS queue
+- [x] 500 ms loss-of-signal failsafe and servo recentring
+- [x] XT60 battery and removable motor connectors soldered, insulated
+- [x] MG996R steering responding to joystick through GPIO13
+- [x] Missing common-ground servo fault diagnosed and corrected
+
+## Milestone 1 — motor bench test (NEXT)
+
+- [ ] Identify actual ESC model, full input voltage rating, BEC rating and arming protocol.
+- [ ] Check full-charge voltage of battery and whether it is compatible with ESC.
+- [ ] Inspect ESC solder joints, polarity, current-limited PSU settings and ground connection.
+- [ ] Secure RS380 motor before applying any power; keep rotating parts clear.
+- [ ] Send documented neutral/arming command through receiver GPIO14.
+- [ ] Map received throttle to bounded safe ESC commands.
+- [ ] Test low speed, center-to-stop, direction and communication-loss neutral failsafe.
+- [ ] Record current, voltage, firmware versions and test results.
+
+**Acceptance:** Motor responds to transmitter and stops safely on stick center and radio loss.
+
+## Milestone 2 — integrated mobile power
+
+- [ ] Resolve battery/BMS issue without bypassing protective circuitry.
+- [ ] Choose regulated 5V supply for receiver and MG996R with sufficient surge capacity.
+- [ ] Verify battery voltage and current under combined servo/motor load; add fuse/switch.
+- [ ] Maintain common electrical ground and appropriate USB-power isolation.
+- [ ] Choose independent supply for the handheld transmitter.
+
+**Acceptance:** Both halves work independently of bench supply/USB.
+
+## Milestone 3 — mechanical assembly
+
+- [ ] Mount servo and center steering linkage.
+- [ ] Calibrate safe steering endpoints so servo never stalls at mechanical limits.
+- [ ] Install motor, transmission, wheels and electronics.
+- [ ] Protect against exposed power wiring, vibration and loose jumper connections.
+- [ ] Design/3D-print controller housing and add strain relief.
+
+**Acceptance:** Car steers and drives without mechanical binding.
+
+## Milestone 4 — integration, validation and presentation
+
+- [ ] Joint throttle/steering test; emergency stop and loss-of-radio tests.
+- [ ] Test low-speed driving in open area; record range, reliability and battery life.
+- [ ] Tune servo angle limits and throttle response, check temperature/current.
+- [ ] Capture wiring schematic, photos/video, exact components and library versions.
+- [ ] Document each team member's contribution and obtain team approval before publishing.
+
+**Acceptance:** Demonstrable repeatable driving car and reproducible build documentation.
