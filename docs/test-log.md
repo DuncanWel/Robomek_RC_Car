@@ -1,0 +1,33 @@
+# Verification and test log
+
+“PASS” here means **reported and observed by project member**, not independently bench-tested for this repository.
+
+| Date | Test | Result | Notes |
+|---|---|---|---|
+| 21–25 Oct | ESP-NOW transmitter and receiver initialized | PASS | Both displayed Ready |
+| 24–25 Oct | Values transmitted / receiver updates | PASS | Steering and throttle values changed |
+| 24–25 Oct | Communication-loss failsafe in software | PASS | 500 ms zero-value timeout |
+| 24–27 Oct | XT60 and motor connector soldering | COMPLETE | No loaded motor test |
+| 13 Nov | Serial Plotter live receiver input | PASS | Joystick values changed |
+| 13 Nov | Steering-to-angle mapping | PASS | Steering 0 -> angle 90 |
+| 13 Nov | Servo with fixed 90 command before common-ground fix | FAIL | Random movement persisted |
+| 13 Nov | Shared servo-supply / receiver GND | PASS | Servo followed joystick |
+| 13 Nov | Wireless steering | PASS | 45–135° command span |
+| 13 Nov | Transmitter switched off | PASS | Servo recenters on 500 ms failsafe |
+| Pending | ESC arming / neutral | NOT TESTED | Exact ESC specs unknown |
+| Pending | RS380 motor speed/direction | NOT TESTED | Planned next |
+| Pending | Motor control radio failsafe | NOT TESTED | Must test under actual load |
+| Pending | Battery/BMS and untethered power | NOT TESTED | Safety review first |
+| Pending | Installed servo steering linkage | NOT TESTED | Mechanical limits unknown |
+
+## Future test record template
+
+```text
+Date / operator:
+Firmware commit / Arduino core / library versions:
+Wiring and supply (voltage, current limit, measured peaks):
+Expected behavior:
+Actual results:
+Pass / fail and corrective action:
+Photos/video:
+```
