@@ -14,6 +14,7 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 - [x] Missing common-ground servo fault diagnosed and corrected
 - [x] Bidirectional RS380 motor drive observed on bench from transmitter throttle (14 Nov)
 - [x] Receiver drives both servo on GPIO13 and ESC on GPIO14
+- [x] Radio-loss motor failsafe reported successful in bench test (14 Nov; no measured stop time)
 
 ## Milestone 1 — motor bench test (NEXT)
 
@@ -25,10 +26,11 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 - [x] Send ESC pulse commands through receiver GPIO14; 1500 µs neutral inferred from working bidirectional test (still verify startup behavior).
 - [x] Map received throttle −100..100 to 1000..2000 µs ESC commands.
 - [x] Test forward and reverse motor rotation on bench.
-- [ ] Test center-to-stop and **actual motor stop on radio loss** under safe unloaded conditions.
+- [x] Test **actual motor stop on radio loss** under bench conditions (reported successful 14 Nov; stop latency not measured).
+- [ ] Document neutral at center explicitly, measure motor stopping time, and re-test after mounting and under load.
 - [ ] Record current, voltage, firmware versions and test results.
 
-**Acceptance:** Motor responds to transmitter (**achieved**) and stops safely on stick center and radio loss (**still to verify**).
+**Acceptance:** Motor responds to transmitter (**achieved**) and stops on radio loss (**bench test reported passed**); center/under-load verification and stop latency remain.
 
 ## Milestone 2 — integrated mobile power
 
