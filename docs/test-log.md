@@ -14,9 +14,10 @@
 | 13 Nov | Shared servo-supply / receiver GND | PASS | Servo followed joystick |
 | 13 Nov | Wireless steering | PASS | 45–135° command span |
 | 13 Nov | Transmitter switched off | PASS | Servo recenters on 500 ms failsafe |
-| Pending | ESC arming / neutral | NOT TESTED | Exact ESC specs unknown |
-| Pending | RS380 motor speed/direction | NOT TESTED | Planned next |
-| Pending | Motor control radio failsafe | NOT TESTED | Must test under actual load |
+| 14 Nov | ESC responds to receiver GPIO14 commands | PASS | 50 Hz pulses, 1000–2000 µs commanded range; exact arm timing not separately documented |
+| 14 Nov | RS380 rotates in both directions | PASS | Joystick throttle drives both directions; servo simultaneously operational on shared power output |
+| Pending | Motor control radio failsafe | NOT TESTED | Receiver maps throttle 0 to 1500 µs, but real stop after radio loss unverified |
+| 14 Nov | Shared servo and ESC supply | OBSERVED | User reports same bench output because alternate channels limited to 1 A; voltage droop and peaks not measured |
 | Pending | Battery/BMS and untethered power | NOT TESTED | Safety review first |
 | Pending | Installed servo steering linkage | NOT TESTED | Mechanical limits unknown |
 
