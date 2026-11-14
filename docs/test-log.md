@@ -32,6 +32,8 @@
 
 | 14 Nov | Manual CV/CC monitoring with 25 µs ramp | PASS (user observation) | With Keysight channel set to 5 V / 5 A, user reports no observed CC indication and no displayed voltage below 4.9 V during manual test. Display sampling cannot rule out short transients; mechanical driving load not yet tested. |
 
+| 14 Nov | Neutral-to-arm interlock and reconnection behavior | PASS (user-reported) | Latest receiver firmware initializes disarmed; requires fresh throttle=0 packet to arm; disarms and commands 1500 µs on 500 ms radio timeout; reconnection with held throttle stays disarmed until neutral; 25 µs/loop ramp continues for ordinary control. User reports all tests working. Actual stop latency remains unmeasured. |
+
 ## Future test record template
 
 ```text
