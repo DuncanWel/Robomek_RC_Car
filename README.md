@@ -1,13 +1,13 @@
 # RoboMEK — Wireless RC Car (ESP32-S3)
 
-> **Current status:** Wireless steering and failsafe verified; ESC/motor drive not yet tested.  
-> **Last verified test:** 13 November 2026
+> **Current status:** Wireless steering and bidirectional motor drive verified on bench; motor radio-loss failsafe not yet tested.  
+> **Last reported test:** 14 November 2026
 
 A four-person RoboMEK student-team project to build a radio-controlled car. This repository documents the wireless controller/receiver, embedded firmware, wiring, soldering, electrical troubleshooting, verified tests and work still needed to make the vehicle drive.
 
-The **handheld transmitter** reads two analog joysticks on an **ESP32-S3** and sends throttle/steering values to another ESP32-S3 using **ESP-NOW**. The **receiver** controls an **MG996R steering servo**, and is prepared for future control of a brushed ESC driving an **RS380 motor**.
+The **handheld transmitter** reads two analog joysticks on an **ESP32-S3** and sends throttle/steering values to another ESP32-S3 using **ESP-NOW**. The **receiver** controls an **MG996R steering servo**, and now also drives a brushed ESC and **RS380 motor** in both directions.
 
-This is a technical log of work actually performed, **not** a claim that the entire car is operational. The Arduino sketches reflect the most recent code reported working by the project member on 13 November 2026. No independent firmware compilation or electronics validation was done as part of creating this repository.
+This is a technical log of work actually performed, **not** a claim that the entire car is operational. The Arduino sketches reflect the most recent code reported working by the project member on 14 November 2026. No independent firmware compilation or electronics validation was done as part of creating this repository.
 
 ## Progress
 
@@ -18,7 +18,7 @@ This is a technical log of work actually performed, **not** a claim that the ent
 | Data validation | ✅ Implemented | Packet size and control range checked |
 | Signal-loss failsafe | ✅ Verified | 500 ms timeout resets inputs, steering returns to center |
 | Steering servo | ✅ Verified on bench | MG996R follows right joystick; 45–135° command range |
-| ESC and motor | 🟡 Prepared, not driven | Battery/motor connectors soldered; ESC arming and throttle PWM remain untested |
+| ESC and motor | ✅ Bench working | Bidirectional motor response to left joystick using 50 Hz ESC pulses; no loaded measurement yet |
 | Battery, power and BMS | 🟡 In progress | Benchtop supplies and USB used; battery integration not validated |
 | Chassis and wheel linkage | ⬜ Pending | Mechanical installation and rolling tests remain |
 
@@ -30,8 +30,8 @@ flowchart LR
   J2[Right joystick: steering X] --> TX
   TX -->|ESP-NOW: ControlData, 100 ms loop| RX[ESP32-S3 receiver]
   RX -->|GPIO13 PWM, VERIFIED| SV[MG996R servo]
-  RX -.->|GPIO14 PWM, NOT YET TESTED| ESC[Brushed ESC]
-  ESC -.-> MOTOR[RS380 DC motor]
+  RX -->|GPIO14 ESC pulse, VERIFIED ON BENCH| ESC[Brushed ESC]
+  ESC --> MOTOR[RS380 DC motor]
 ```
 
 The transmitter and vehicle have **separate power sources** in operation. The receiver, ESC signal ground and servo power ground must share a common electrical reference.
@@ -44,7 +44,7 @@ The transmitter and vehicle have **separate power sources** in operation. The re
 - **Drive:** RS380 brushed DC motor and 10 A continuous brushed ESC (15 A for <5 s; supplied specifications).
 - **Prototyping:** Keysight EDU36311A triple-output benchtop supply, USB serial monitoring, soldered XT60 and detachable motor connectors.
 
-**Latest transmitter joystick wiring** (supersedes older prototypes): LX=GPIO1, LY=GPIO2, RX=GPIO4, RY=GPIO5. Joysticks use 3V3 and GND. **Receiver:** servo signal GPIO13; ESC signal provisionally GPIO14. The servo and receiver must share GND even if independently powered.
+**Latest transmitter joystick wiring** (supersedes older prototypes): LX=GPIO1, LY=GPIO2, RX=GPIO4, RY=GPIO5. Joysticks use 3V3 and GND. **Receiver:** servo signal GPIO13; ESC signal GPIO14 (bench-tested). The servo and receiver must share GND even if independently powered.
 
 ## Current working test
 
@@ -54,9 +54,10 @@ The transmitter and vehicle have **separate power sources** in operation. The re
 4. Power the transmitter through an appropriate regulated 5V/VIN input and power joysticks from its 3V3 rail.
 5. Keep the receiver USB-powered for a 115200-baud Serial Monitor/Plotter and power the servo from a separate suitable 5–6 V source. **Connect receiver GND to servo supply GND.**
 6. Test free-moving servo (not connected to wheel linkage). Joystick center generates steering 0 and servo command 90°. Full travel requests 45–135°.
-7. Verify failsafe by turning off the transmitter with receiver/servo still powered; servo should recenter after approximately 500 ms.
+7. With motor physically secured, validate ESC neutral at 1500 µs and only then low-speed throttle; actual motor radio-loss test remains outstanding.
+8. Verify servo failsafe by turning off transmitter; **motor failsafe is not yet proven**, despite the firmware mapping throttle=0 to 1500 µs.
 
-The ESC/motor **must not** be energized based solely on these instructions; its specific voltage, BEC and arming specifications still need verification.
+The 14 November bench test used the user-reported shared 5 V servo/ESC supply. Do not assume that this validates startup currents, loaded driving, battery operation or all arming behavior.
 
 ## Repository guide
 
@@ -80,7 +81,7 @@ The ESC/motor **must not** be energized based solely on these instructions; its 
 
 - Firmware sends a struct containing `int steering; int throttle;`; each value is clamped by validation to the range −100..100, with 8-byte packet size on the ESP32.
 - A queue of length one with `xQueueOverwrite` maintains the latest valid control command.
-- Packet timeout is 500 ms. Verified servo behavior is *return to center*; motor failsafe still needs verification once motor control exists.
+- Packet timeout is 500 ms. Servo return-to-center was tested; motor neutral is commanded in current code but an actual motor radio-loss stop test is still required.
 - **ESC listing now identifies the 10 A variant:** 4.8–8.4 V input, 10 A continuous / 15 A (<5 s) peak, 6 V/1 A BEC. Exact neutral pulse/arming protocol and physical module identity still need confirmation. See [ESC specifications](docs/esc-specifications.md).
 - **7.6 V nominal 2S battery is not necessarily safe for the ESC at full charge.** Confirm chemistry, maximum pack voltage and ESC absolute input limit before use.
 - Receiver USB and external supply rails should not be paralleled without checking power-path isolation.
