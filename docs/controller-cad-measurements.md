@@ -11,10 +11,12 @@ Measurements supplied by project member on 2026-11-14, taken from the **actual h
 | Length including terminals | 40 |
 | Total height | 30.4 |
 | Mounting-hole diameter | 3 |
-| Hole spacing across depth direction (reported) | 17.6 |
-| Hole spacing across length direction (reported) | 17.45 |
+| Hole gap, inside edge to inside edge, depth direction | 17.5 |
+| Hole gap, inside edge to inside edge, length direction | 23.45 |
+| **Calculated center spacing**, depth direction | **20.5** |
+| **Calculated center spacing**, length direction | **26.45** |
 
-Check mounting-hole orientation and center positions by measuring from PCB edges before placing CAD bosses. Inspect actual stick sweep and height above panel.
+For two equal 3 mm circular mounting holes, center-to-center spacing equals the *inner-edge gap plus 3 mm*. The calculated mounting-hole centers are therefore **20.5 mm (depth) × 26.45 mm (length)**, provided these distances were measured between corresponding holes. Verify hole count, orientation, and PCB edge offsets before placing CAD bosses. Inspect actual stick sweep and height above panel.
 
 ## ESP32-S3-WROOM-1 development board (without screw-terminal expansion board)
 
@@ -40,7 +42,7 @@ Note: dimensions correspond to the *physical dev board*, not the WROOM RF module
 
 ## Missing measurements / follow-up
 
-- Verify if 17.6 × 17.45 mm describes centers of adjacent corner mounting holes and count of actual holes.
+- Confirm hole count and that 17.5 × 23.45 mm are inside-edge gaps between corresponding 3 mm holes; check the 20.5 × 26.45 mm calculated center spacing against physical module.
 - PCB edge-to-hole offsets and terminal direction.
 - Joystick shaft/thumbcap diameter, top-of-PCB-to-thumbcap height, and maximum sweep envelope.
 - Actual development-board header pin/antenna/USB connector locations; confirm where USB projects.
