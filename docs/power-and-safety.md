@@ -33,7 +33,7 @@ A single buck converter for ESP32 and servo is feasible only if voltage transien
 
 ## Before energizing the ESC
 
-1. Confirm actual ESC model, polarity, max input voltage and neutral/arming sequence from reliable labels or manufacturer instructions.
+1. Supplied ESC listing specifies 4.8–8.4 V input and 6 V 1 A BEC; verify physical unit, polarity and neutral/arming sequence from reliable labels or manufacturer instructions.
 2. Confirm battery chemistry and maximum charged voltage. A 7.6 V nominal 2S pack may charge well above 8 V.
 3. **Never** turn a shared bench rail up from 5 V to 7.6 V while the ESP32 or servo remains connected.
 4. Verify wiring with supply output **off**, meter polarity and continuity, and secure grippers against accidental shorts.
@@ -46,7 +46,7 @@ A single buck converter for ESP32 and servo is feasible only if voltage transien
 
 ## Current unknowns
 
-- Exact ESC make/model and BEC output current, arming pulse timing, absolute maximum battery voltage.
+- ESC listing says 4.8–8.4 V, 10 A continuous, 15 A under 5 s peak, and 6 V 1 A BEC; physical module identity, arming pulse timing, and reverse behavior remain unverified.
 - Battery chemistry, full-charge voltage, BMS operation and capacity.
 - Buck converter model/current rating. A regulated 5V 3A-class supply is only an initial design target, not proof of adequacy for peaks.
 - Combined servo + motor current transients and correct grounding under load.
