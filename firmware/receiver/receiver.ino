@@ -1,12 +1,16 @@
-// RoboMEK receiver — working wireless steering snapshot, 2026-11-13
-// MG996R signal GPIO13; ESC signal planned GPIO14, NOT YET DRIVEN.
-// Servo external 5–6 V power needs a COMMON GROUND with receiver ESP32.
+// RoboMEK receiver — user-reported working dual-control snapshot, 2026-11-14
+// MG996R servo GPIO13; bidirectional brushed ESC GPIO14.
+// ESC motor and servo were both observed working on a shared bench supply.
+// Motor failsafe has NOT yet been experimentally verified.
 #include <WiFi.h>
 #include <esp_now.h>
 #include <ESP32Servo.h>
 
 const int servoPin = 13;
 Servo myServo;
+
+const int motorPin = 14;
+Servo myMotor;
 
 unsigned long lastMsgReceived = 0;
 const unsigned long signalLossLimit = 500;
@@ -45,12 +49,14 @@ void setup() {
   delay(1000);
 
   myServo.attach(servoPin);
+  myMotor.setPeriodHertz(50);
+  myMotor.attach(motorPin, 1000, 2000);
 
   WiFi.mode(WIFI_STA);
 
   if (esp_now_init() != ESP_OK) {
     Serial.println("ESP-NOW initialization failed!");
-    return;
+      return;
   }
 
   controlQueue = xQueueCreate(1, sizeof(ControlData));
@@ -61,6 +67,7 @@ void setup() {
   }
 
   esp_now_register_recv_cb(onDataReceive);
+
   Serial.println("Receiver ready!");
 }
 
@@ -70,6 +77,7 @@ void loop() {
   if (xQueueReceive(controlQueue, &received, 0) == pdTRUE) {
     steering = received.steering;
     throttle = received.throttle;
+
     lastMsgReceived = millis();
   }
 
@@ -79,14 +87,18 @@ void loop() {
   }
 
   int servoAngle = map(steering, -100, 100, 45, 135);
+  int motorSpeed = map(throttle, -100, 100, 1000, 2000);
 
   Serial.print("Throttle: ");
   Serial.print(throttle);
+  Serial.print(" | motorSpeed: ");
+  Serial.print(motorSpeed);
   Serial.print(" | Steering: ");
   Serial.print(steering);
   Serial.print(" | servoAngle: ");
   Serial.println(servoAngle);
   myServo.write(servoAngle);
+  myMotor.writeMicroseconds(motorSpeed);
 
   delay(50);
 }
