@@ -41,6 +41,17 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 
 **Acceptance:** Motor responds to transmitter (**achieved**) and stops on radio loss (**bench test reported passed**); center/under-load verification and stop latency remain.
 
+## Controller and firmware improvements (user-owned)
+
+- [ ] **Next priority: neutral-to-arm interlock.** On startup or after loss of ESP-NOW, keep ESC at 1500 µs neutral until a fresh valid control packet with centered throttle is received. Do not allow an already-held throttle to restart the motor automatically. Confirm that immediate loss-of-radio neutral still bypasses ramping.
+- [ ] Add a short neutral hold for forward/reverse transitions, after confirming the ESC's braking/reversal behavior.
+- [ ] Test controller reconnection, startup behavior, packet loss, and ESP-NOW range.
+- [ ] Clean up controller wiring / enclosure and document the transmitter/receiver pin maps.
+
+## Optional — only if time permits
+
+- [ ] **Joystick end-travel saturation / calibration.** Steering joystick reaches raw ADC 0/4095 at ~60–70% of stick movement. Multimeter measured ~3.20 V when ADC reached 4095 and ~3.34 V at full travel. First characterize whether ADC clips (ESP32-S3 3.1 V nominal measurement range) and joystick nonlinear travel; optionally test a suitable voltage divider and/or calibrated response curve, or choose a joystick with a better usable range. Low priority since current controller works; do not spend time until critical firmware and integration are complete.
+
 ## Milestone 2 — integrated mobile power
 
 - [ ] Resolve battery/BMS issue without bypassing protective circuitry.
