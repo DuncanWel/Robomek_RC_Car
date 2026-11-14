@@ -1,6 +1,6 @@
-# Next session — safely integrate ESC and RS380 motor
+# ESC and RS380 motor — completed bench integration and remaining validation
 
-**Objective:** Receive reliable throttle commands from the left joystick and make the motor respond without losing the verified wireless steering baseline.
+**Bench milestone completed 14 November 2026:** left joystick drives RS380 motor both directions through ESC on GPIO14 while MG996R servo on GPIO13 continues working. Motor stop on radio loss was also reported working. Exact stopping time and loaded operation are not measured.
 
 ## Preflight
 
@@ -28,7 +28,8 @@
 - [ ] Joystick forward results in small reproducible forward movement.
 - [ ] Center joystick stops motor.
 - [ ] Reverse/active braking tested only after confirming ESC's design.
-- [ ] Turning transmitter off stops motor and steering recenters within intended timeout.
+- [x] Turning transmitter off stops motor (user-reported bench test). Servo recenter was tested previously; timing of motor stop not measured.
+- [ ] Measure and document motor-stop time and verify behavior under realistic mechanical load.
 - [ ] Receiver stays online (no brownout); supplies and motor do not overheat.
 - [ ] Measurements, wiring changes, version numbers, and evidence recorded.
 
