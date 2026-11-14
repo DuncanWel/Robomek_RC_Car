@@ -10,6 +10,10 @@
 - On **14 November**, ESC/RS380 motor and MG996R were operated together on a shared bench output, with bidirectional motion and radio loss fail-safe reported by the project member. This confirms functional bench control, **not** loaded current capability.
 - A **second video** captured the 5 V/5 A Keysight channel at approximately **4.054 V and 5.000 A around 28 s** (set point 5 V; current limit 5 A). This is an observed current-limited voltage sag and must be resolved before relying on this power arrangement.
 
+## Separate-supply bench result (14 November)
+
+A subsequent bench test separated the ESC/RS380 (Keysight CH1, 6 V/5 A limit) from the MG996R (CH2, 5 V/1 A limit), retaining common control grounds. Both operated simultaneously without reported servo twitching or current limiting, and CH2 remained above 4.9 V. This is strong evidence that shared power/ground disturbances contributed to the earlier fault. **CH2's 1 A output is not a proven adequate servo supply under installed steering load.** The final vehicle should provide motor and servo separate current paths, appropriately rated regulation and a common signal ground.
+
 ## Proposed final vehicle architecture (design, not yet validated)
 
 ```mermaid
