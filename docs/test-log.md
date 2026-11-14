@@ -34,6 +34,8 @@
 
 | 14 Nov | Neutral-to-arm interlock and reconnection behavior | PASS (user-reported) | Latest receiver firmware initializes disarmed; requires fresh throttle=0 packet to arm; disarms and commands 1500 µs on 500 ms radio timeout; reconnection with held throttle stays disarmed until neutral; 25 µs/loop ramp continues for ordinary control. User reports all tests working. Actual stop latency remains unmeasured. |
 
+| 14 Nov | Unexpected servo motion at 6 V | USER-REPORTED | Steering servo moved in response to throttle transitions near neutral when bench supply was set to 6 V, but not at 5 V. Cause not yet isolated. Possibilities include shared-supply/ground disturbances or PWM/signal interference under changed motor operating conditions; 6 V is not inherently above MG996R nominal operating voltage. |
+
 ## Future test record template
 
 ```text
