@@ -1,6 +1,6 @@
 # RoboMEK — Wireless RC Car (ESP32-S3)
 
-> **Current status:** Wireless steering and bidirectional motor drive verified on bench; motor radio-loss failsafe not yet tested.  
+> **Current status:** Wireless steering and bidirectional motor drive verified on bench; motor radio-loss failsafe now tested on bench.  
 > **Last reported test:** 14 November 2026
 
 A four-person RoboMEK student-team project to build a radio-controlled car. This repository documents the wireless controller/receiver, embedded firmware, wiring, soldering, electrical troubleshooting, verified tests and work still needed to make the vehicle drive.
@@ -18,7 +18,7 @@ This is a technical log of work actually performed, **not** a claim that the ent
 | Data validation | ✅ Implemented | Packet size and control range checked |
 | Signal-loss failsafe | ✅ Verified | 500 ms timeout resets inputs, steering returns to center |
 | Steering servo | ✅ Verified on bench | MG996R follows right joystick; 45–135° command range |
-| ESC and motor | ✅ Bench working | Bidirectional motor response to left joystick using 50 Hz ESC pulses; no loaded measurement yet |
+| ESC and motor | ✅ Bench working | Bidirectional response and reported radio-loss motor-stop failsafe; no loaded measurements yet |
 | Battery, power and BMS | 🟡 In progress | Benchtop supplies and USB used; battery integration not validated |
 | Chassis and wheel linkage | ⬜ Pending | Mechanical installation and rolling tests remain |
 
@@ -54,8 +54,8 @@ The transmitter and vehicle have **separate power sources** in operation. The re
 4. Power the transmitter through an appropriate regulated 5V/VIN input and power joysticks from its 3V3 rail.
 5. Keep the receiver USB-powered for a 115200-baud Serial Monitor/Plotter and power the servo from a separate suitable 5–6 V source. **Connect receiver GND to servo supply GND.**
 6. Test free-moving servo (not connected to wheel linkage). Joystick center generates steering 0 and servo command 90°. Full travel requests 45–135°.
-7. With motor physically secured, validate ESC neutral at 1500 µs and only then low-speed throttle; actual motor radio-loss test remains outstanding.
-8. Verify servo failsafe by turning off transmitter; **motor failsafe is not yet proven**, despite the firmware mapping throttle=0 to 1500 µs.
+7. With motor physically secured, validate ESC neutral at 1500 µs and only then low-speed throttle; motor radio-loss stopping was reported working on 14 Nov; precise stop timing was not measured.
+8. Verify servo failsafe by turning off transmitter; motor failsafe was also reported working on the bench; stop latency not measured.
 
 The 14 November bench test used the user-reported shared 5 V servo/ESC supply. Do not assume that this validates startup currents, loaded driving, battery operation or all arming behavior.
 
@@ -81,7 +81,7 @@ The 14 November bench test used the user-reported shared 5 V servo/ESC supply. D
 
 - Firmware sends a struct containing `int steering; int throttle;`; each value is clamped by validation to the range −100..100, with 8-byte packet size on the ESP32.
 - A queue of length one with `xQueueOverwrite` maintains the latest valid control command.
-- Packet timeout is 500 ms. Servo return-to-center was tested; motor neutral is commanded in current code but an actual motor radio-loss stop test is still required.
+- Packet timeout is 500 ms. Servo return-to-center was tested; motor neutral on radio loss is commanded by the code and was reported working in a physical bench test on 14 Nov; stopping latency has not been measured.
 - **ESC listing now identifies the 10 A variant:** 4.8–8.4 V input, 10 A continuous / 15 A (<5 s) peak, 6 V/1 A BEC. Exact neutral pulse/arming protocol and physical module identity still need confirmation. See [ESC specifications](docs/esc-specifications.md).
 - **7.6 V nominal 2S battery is not necessarily safe for the ESC at full charge.** Confirm chemistry, maximum pack voltage and ESC absolute input limit before use.
 - Receiver USB and external supply rails should not be paralleled without checking power-path isolation.
