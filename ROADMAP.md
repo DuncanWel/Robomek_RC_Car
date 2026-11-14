@@ -34,6 +34,7 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 - [x] Implement throttle slew-rate limiting in submitted receiver code (25 µs per ~50 ms loop); preserve direct 1500 µs failsafe.
 - [ ] Characterize peak and sustained current with controlled measurements; sampled Test 3 video shows ~4.999 V and up to 2.300 A, but cannot rule out short 5 A spikes.
 - [ ] Consider neutral dwell for direction reversal and tune slew rate under realistic load.
+- [x] Manual 25 µs ramp CV/CC test: user observed CV throughout and displayed voltage ≥4.9 V; no visible 5 A limit event (14 Nov, bench only).
 - [ ] Measure true startup/steady current on appropriately rated equipment, and check motor/free shaft rotation with power removed.
 - [ ] Eliminate ESC input sag below 4.8 V using suitably rated motor power design before mobile integration.
 - [ ] Record firmware versions, sustained/starting current, measured peaks and repeated safe test results.
