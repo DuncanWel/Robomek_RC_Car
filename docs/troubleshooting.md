@@ -35,3 +35,10 @@ A nominal 7.6 V pack can have a substantially higher full-charge voltage. Verify
 ## Working baseline
 
 13 Nov: USB-powered receiver + externally powered servo with **shared ground**; GPIO13 steering, physical ESC signal GPIO14; ESP-NOW receives and steers; transmitter shutdown triggers 500 ms centering.
+
+## Servo twitches near throttle neutral at 6 V (14 November 2026)
+
+- **Reported:** With the same receiver steering and throttle code, unexpected servo motion appeared when the bench supply was at 6 V, particularly during throttle changes near 1500 µs neutral. The problem did not appear when supply was at 5 V.
+- **Not established:** Whether servo and ESC were on the exact same supply branch in this comparison, whether steering telemetry stayed at zero, or whether the cause was rail/ground transient noise versus signal interference.
+- **Interpretation:** MG996R is ordinarily designed for ~4.8–6 V, so do not assume 6 V itself is an overvoltage fault. Higher motor speed/current and common-impedance ground or power disturbances are candidates.
+- **Next diagnostic:** Keep known-working 5 V arrangement; if further tests are necessary, hold steering at 90° in firmware and separately measure rail behavior and wiring while changing only one factor at a time. Use a suitable independent regulated servo supply and common grounds in final design. Do not increase a rail feeding the ESP32 beyond its board ratings.
