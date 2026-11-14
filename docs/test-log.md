@@ -16,7 +16,8 @@
 | 13 Nov | Transmitter switched off | PASS | Servo recenters on 500 ms failsafe |
 | 14 Nov | ESC responds to receiver GPIO14 commands | PASS | 50 Hz pulses, 1000–2000 µs commanded range; exact arm timing not separately documented |
 | 14 Nov | RS380 rotates in both directions | PASS | Joystick throttle drives both directions; servo simultaneously operational on shared power output |
-| Pending | Motor control radio failsafe | NOT TESTED | Receiver maps throttle 0 to 1500 µs, but real stop after radio loss unverified |
+| 14 Nov | Motor control radio failsafe | PASS (user-reported) | Motor stops on wireless signal loss. Firmware timeout 500 ms; actual physical stop time was not measured. |
+| Pending | Motor stop latency and center-to-stop behavior under load | NOT MEASURED | Repeat when mounted and power system integrated |
 | 14 Nov | Shared servo and ESC supply | OBSERVED | User reports same bench output because alternate channels limited to 1 A; voltage droop and peaks not measured |
 | Pending | Battery/BMS and untethered power | NOT TESTED | Safety review first |
 | Pending | Installed servo steering linkage | NOT TESTED | Mechanical limits unknown |
