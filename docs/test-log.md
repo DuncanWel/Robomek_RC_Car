@@ -30,6 +30,8 @@
 
 | 14 Nov | 25 µs/50 ms throttle-ramp firmware and Test 3 video | USER-REPORTED / VIDEO REVIEW | User increased slew rate from 10 to 25 µs per loop due to sluggish response. 33.87 s video reviewed; sampled supply display held approx 4.999 V with sampled currents up to 2.300 A. No 5 A CC event seen in ~1 s sampled frames, but sub-second spikes cannot be ruled out. Motor failsafe code forces 1500 µs upon radio timeout. |
 
+| 14 Nov | Manual CV/CC monitoring with 25 µs ramp | PASS (user observation) | With Keysight channel set to 5 V / 5 A, user reports no observed CC indication and no displayed voltage below 4.9 V during manual test. Display sampling cannot rule out short transients; mechanical driving load not yet tested. |
+
 ## Future test record template
 
 ```text
