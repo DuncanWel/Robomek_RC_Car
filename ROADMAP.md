@@ -30,7 +30,9 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 - [ ] Document neutral at center explicitly, measure motor stopping time, and re-test after mounting and under load.
 - [x] Document 14 Nov bench readings including a 5 A current-limit event and 4.054 V sag.
 - [x] Reproduce 5 A current-limit event with servo removed from the ESC/motor supply output (14 Nov).
-- [ ] Determine whether 5 A event occurs only during startup/reversal or persists at steady unloaded speed; check supply CC/CV and free shaft rotation with power removed.
+- [x] Identify 5 A trigger: brief current-limited event on sudden full-throttle startup or direction reversal, not during gradual throttle changes (user-reported 14 Nov).
+- [ ] Add and test throttle slew-rate limiting; consider neutral dwell for direction reversal while preserving immediate radio-loss stop.
+- [ ] Measure true startup/steady current on appropriately rated equipment, and check motor/free shaft rotation with power removed.
 - [ ] Eliminate ESC input sag below 4.8 V using suitably rated motor power design before mobile integration.
 - [ ] Record firmware versions, sustained/starting current, measured peaks and repeated safe test results.
 
