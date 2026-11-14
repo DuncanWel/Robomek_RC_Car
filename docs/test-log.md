@@ -21,8 +21,9 @@
 | 14 Nov | Shared servo and ESC supply | OBSERVED | User reports same bench output because alternate channels limited to 1 A; voltage droop and peaks not measured |
 | Pending | Battery/BMS and untethered power | NOT TESTED | Safety review first |
 | Pending | Installed servo steering linkage | NOT TESTED | Mechanical limits unknown |
-
-| 14 Nov | Bench demo video reviewed | EVIDENCE | ~60 s recording shows assembled bench test. One frame around 45 s shows CH1 ~4.999 V, 1.368 A, 6.841 W; one reading only, not motor peak. Video not yet uploaded to repository. |
+| 14 Nov | First bench demonstration recording | EVIDENCE | ~60 s video: one displayed CH1 reading ~4.999 V, 1.368 A, 6.841 W; a sample, not current peak. |
+| 14 Nov | Second closer fixed-mounted video | EVIDENCE / POWER LIMIT OBSERVED | 33.76 s; motor and servo clamped. At ~4 s CH1 ~4.999 V/0.017 A; at ~20 s ~4.999 V/1.286 A; at ~28 s **4.054 V / 5.000 A** with current limit set 5 A, indicating voltage sag and current limit. Load distribution unknown. |
+| Pending | Current-limit root cause and power architecture | OPEN | Determine whether startup, rapid reversing, binding or aggregate current caused the 5 A limit; avoid prolonged tests at current limit. |
 
 ## Future test record template
 
