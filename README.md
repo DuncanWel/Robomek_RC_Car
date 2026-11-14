@@ -41,7 +41,7 @@ The transmitter and vehicle have **separate power sources** in operation. The re
 - **Controller:** ESP32-S3 module on DSX063-1 breakout, two analog joysticks.
 - **Receiver:** second ESP32-S3, FreeRTOS queue for latest received message.
 - **Steering:** MG996R positional servo (independently powered 5–6 V, not from ESP32 3V3).
-- **Drive:** RS380 brushed DC motor and generic 30 A-class brushed ESC.
+- **Drive:** RS380 brushed DC motor and 10 A continuous brushed ESC (15 A for <5 s; supplied specifications).
 - **Prototyping:** Keysight EDU36311A triple-output benchtop supply, USB serial monitoring, soldered XT60 and detachable motor connectors.
 
 **Latest transmitter joystick wiring** (supersedes older prototypes): LX=GPIO1, LY=GPIO2, RX=GPIO4, RY=GPIO5. Joysticks use 3V3 and GND. **Receiver:** servo signal GPIO13; ESC signal provisionally GPIO14. The servo and receiver must share GND even if independently powered.
@@ -66,6 +66,7 @@ The ESC/motor **must not** be energized based solely on these instructions; its 
 | [firmware/transmitter/](firmware/transmitter/) | ESP-NOW joystick transmitter (working snapshot) |
 | [firmware/receiver/](firmware/receiver/) | ESP-NOW receiver with servo and failsafe (working snapshot) |
 | [docs/project-history.md](docs/project-history.md) | Dated history from earliest available notes |
+| [docs/esc-specifications.md](docs/esc-specifications.md) | Supplied ESC ratings and remaining electrical checks |
 | [docs/hardware-and-wiring.md](docs/hardware-and-wiring.md) | Components, measurements, pin assignments and interconnects |
 | [docs/communication-and-code.md](docs/communication-and-code.md) | Packet format, timing, queue, PWM and deadzone |
 | [docs/power-and-safety.md](docs/power-and-safety.md) | Bench power and proposed vehicle power architecture |
@@ -80,7 +81,7 @@ The ESC/motor **must not** be energized based solely on these instructions; its 
 - Firmware sends a struct containing `int steering; int throttle;`; each value is clamped by validation to the range −100..100, with 8-byte packet size on the ESP32.
 - A queue of length one with `xQueueOverwrite` maintains the latest valid control command.
 - Packet timeout is 500 ms. Verified servo behavior is *return to center*; motor failsafe still needs verification once motor control exists.
-- **ESC exact manufacturer/model, BEC output and max input voltage are not confirmed.** “30 A” is motor-current capability, not servo power capacity.
+- **ESC listing now identifies the 10 A variant:** 4.8–8.4 V input, 10 A continuous / 15 A (<5 s) peak, 6 V/1 A BEC. Exact neutral pulse/arming protocol and physical module identity still need confirmation. See [ESC specifications](docs/esc-specifications.md).
 - **7.6 V nominal 2S battery is not necessarily safe for the ESC at full charge.** Confirm chemistry, maximum pack voltage and ESC absolute input limit before use.
 - Receiver USB and external supply rails should not be paralleled without checking power-path isolation.
 - The servo has only been tested loose on the bench; final steering linkage travel must be calibrated to avoid mechanical stall.
