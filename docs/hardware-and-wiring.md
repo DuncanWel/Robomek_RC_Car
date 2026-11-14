@@ -9,7 +9,7 @@
 | 2× analog joysticks | VCC, GND, VRx, VRy, optional button SW |
 | MG996R servo | Positional steering servo; bench tested |
 | RS380 brushed DC motor | Measured dimensions below; not yet power-tested through ESC |
-| Brushed ESC | Advertised ~30 A class; exact voltage and BEC ratings unverified |
+| Brushed ESC | User-provided listing: 10 A continuous, 15 A peak under 5 s; 4.8–8.4 V input; 6 V 1 A BEC (module/arming details pending) |
 | Battery | Described as nominal 7.6 V 2S; BMS issue, chemistry unclear |
 | Keysight EDU36311A | Triple-output bench power supply |
 | XT60 and removable motor connector | Soldered and heat-shrink insulated |
@@ -53,7 +53,7 @@ Use regulated 5–6 V, with sufficient start/stall current headroom. Never power
 ```text
 ESP32 GPIO14 -------- ESC white / signal
 ESP32 GND ----------- ESC black / signal ground
-ESC red ------------- DISCONNECTED until BEC output identified
+ESC red ------------- DISCONNECTED; listed 6 V 1 A BEC must not feed USB-powered receiver
 ESC power input ----- battery / qualified bench supply
 ESC motor outputs --- RS380 via removable connector
 ```
