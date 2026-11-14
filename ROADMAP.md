@@ -43,7 +43,7 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 
 ## Controller and firmware improvements (user-owned)
 
-- [ ] **Next priority: neutral-to-arm interlock.** On startup or after loss of ESP-NOW, keep ESC at 1500 µs neutral until a fresh valid control packet with centered throttle is received. Do not allow an already-held throttle to restart the motor automatically. Confirm that immediate loss-of-radio neutral still bypasses ramping.
+- [x] **Neutral-to-arm interlock tested 14 Nov 2026.** Motor remains disarmed on startup and after ESP-NOW loss; a fresh centered-throttle packet is required before rearming, so held throttle after reconnection does not restart motor. Neutral output bypasses 25 µs ramp.
 - [ ] Add a short neutral hold for forward/reverse transitions, after confirming the ESC's braking/reversal behavior.
 - [ ] Test controller reconnection, startup behavior, packet loss, and ESP-NOW range.
 - [ ] Clean up controller wiring / enclosure and document the transmitter/receiver pin maps.
