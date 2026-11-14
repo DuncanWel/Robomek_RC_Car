@@ -1,6 +1,3 @@
-// RoboMEK receiver — 2026-11-14 user-submitted 25us/loop throttle ramp test snapshot
-// ESP-NOW, MG996R servo GPIO13, brushed ESC GPIO14.
-// Bench video shows stable ~4.999 V in sampled PSU frames; short spikes are not ruled out.
 #include <WiFi.h>
 #include <esp_now.h>
 #include <ESP32Servo.h>
@@ -17,6 +14,9 @@ const unsigned long signalLossLimit = 500;
 int steering = 0;
 int throttle = 0;
 int currentMotorSpeed = 1500;
+
+bool motorArmed = false;
+
 
 struct ControlData {
   int steering;
@@ -76,23 +76,36 @@ void setup() {
 void loop() {
   ControlData received;
 
-  if (xQueueReceive(controlQueue, &received, 0) == pdTRUE) {
-    steering = received.steering;
-    throttle = received.throttle;
+  bool signalLost = (millis() - lastMsgReceived >= signalLossLimit);
 
-    lastMsgReceived = millis();
-  }
-
-  if (millis() - lastMsgReceived >= signalLossLimit) {
+  if (signalLost) {
+    motorArmed = false;
     steering = 0;
     throttle = 0;
     currentMotorSpeed = 1500;
   }
 
+  bool newPacket = (xQueueReceive(controlQueue, &received, 0) == pdTRUE);
+
+  if (newPacket) {
+    steering = received.steering;
+    throttle = received.throttle;
+    lastMsgReceived = millis();
+  }
+
+  if (!motorArmed && newPacket && throttle == 0) {
+    motorArmed = true;
+  }
+
   int servoAngle = map(steering, -100, 100, 45, 135);
   int targetMotorSpeed = map(throttle, -100, 100, 1000, 2000);
 
-  currentMotorSpeed += rate(targetMotorSpeed, currentMotorSpeed);
+  if (!motorArmed) {
+    currentMotorSpeed = 1500;
+  }
+  else {
+    currentMotorSpeed += rate(targetMotorSpeed, currentMotorSpeed);
+  }
 
   Serial.print("Throttle: ");
   Serial.print(throttle);
@@ -101,7 +114,10 @@ void loop() {
   Serial.print(" | Steering: ");
   Serial.print(steering);
   Serial.print(" | servoAngle: ");
-  Serial.println(servoAngle);
+  Serial.print(servoAngle);
+  Serial.print(" | motorArmed: ");
+  Serial.println(motorArmed);
+
   myServo.write(servoAngle);
   escPulse.writeMicroseconds(currentMotorSpeed);
 
