@@ -12,6 +12,8 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 - [x] XT60 battery and removable motor connectors soldered, insulated
 - [x] MG996R steering responding to joystick through GPIO13
 - [x] Missing common-ground servo fault diagnosed and corrected
+- [x] Bidirectional RS380 motor drive observed on bench from transmitter throttle (14 Nov)
+- [x] Receiver drives both servo on GPIO13 and ESC on GPIO14
 
 ## Milestone 1 — motor bench test (NEXT)
 
@@ -20,12 +22,13 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 - [ ] Check full-charge voltage of battery and whether it is compatible with ESC.
 - [ ] Inspect ESC solder joints, polarity, current-limited PSU settings and ground connection.
 - [ ] Secure RS380 motor before applying any power; keep rotating parts clear.
-- [ ] Send documented neutral/arming command through receiver GPIO14.
-- [ ] Map received throttle to bounded safe ESC commands.
-- [ ] Test low speed, center-to-stop, direction and communication-loss neutral failsafe.
+- [x] Send ESC pulse commands through receiver GPIO14; 1500 µs neutral inferred from working bidirectional test (still verify startup behavior).
+- [x] Map received throttle −100..100 to 1000..2000 µs ESC commands.
+- [x] Test forward and reverse motor rotation on bench.
+- [ ] Test center-to-stop and **actual motor stop on radio loss** under safe unloaded conditions.
 - [ ] Record current, voltage, firmware versions and test results.
 
-**Acceptance:** Motor responds to transmitter and stops safely on stick center and radio loss.
+**Acceptance:** Motor responds to transmitter (**achieved**) and stops safely on stick center and radio loss (**still to verify**).
 
 ## Milestone 2 — integrated mobile power
 
