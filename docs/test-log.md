@@ -38,6 +38,8 @@
 
 | 14 Nov | 6 V ESC-off isolation test | PASS (user observation) | Servo did not move when joystick throttle was changed at 6 V with ESC power off. Unexpected servo motion had occurred at 6 V with powered ESC/motor; causation narrowed to powered motor branch, exact coupling undetermined. |
 
+| 14 Nov | Separate CH1/CH2 supply test | PASS (user-reported) | ESC/RS380 supplied from CH1 at 6 V (5 A max); MG996R from CH2 at 5 V (1 A max), ESP32 signal grounds shared. Both operated simultaneously without reported servo twitching, voltage below 4.9 V or CC indication. Bench/no loaded steering only; CH2 1 A may be insufficient at servo stall. |
+
 ## Future test record template
 
 ```text
