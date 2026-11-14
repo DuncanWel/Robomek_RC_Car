@@ -1,5 +1,13 @@
 # Project photographs and media index
 
+## Video 3: 25 µs throttle-ramping bench test (14 November 2026)
+
+- **Original:** `Robomek_RC_Car_Motor&Servo_test3.mov` (33.87 s, 1280×720, H.264/AAC, ~44 MB)
+- **Compressed local copy:** `RoboMEK_Motor_Servo_Bench_Test3_2026-11-14.mp4` (~0.7 MB, 960×540); not uploaded to GitHub
+- **Firmware:** receiver ramps current ESC pulse toward joystick demand by at most 25 µs per ~50 ms loop; loss-of-radio resets throttle and actual pulse directly to 1500 µs neutral
+- **PSU observation:** sampled at approximately 1-second intervals, CH1 remained ~4.999 V; largest sampled current ~2.300 A. This does **not** establish peak current or exclude brief 5 A events between samples
+- **Visible scene:** Secured motor and servo test bench with Keysight supply, wiring and receiver; evidence for electronics bench testing, not finished vehicle
+
 ## Video 2: fixed close-up motor and servo demonstration (14 November 2026)
 
 - **Original supplied:** `Robomek_RC_Car_Motor&Servo_Test2.mov`; 33.76 s, 1280×720 H.264 + AAC, approximately 45.4 MB.
