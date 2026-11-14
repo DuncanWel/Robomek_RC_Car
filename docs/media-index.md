@@ -1,6 +1,16 @@
 # Project photographs and media index
 
-## Video: wireless motor and servo bench demonstration (14 November 2026)
+## Video 2: fixed close-up motor and servo demonstration (14 November 2026)
+
+- **Original supplied:** `Robomek_RC_Car_Motor&Servo_Test2.mov`; 33.76 s, 1280×720 H.264 + AAC, approximately 45.4 MB.
+- **GitHub-friendly export:** `RoboMEK_Motor_Servo_Bench_Test2_2026-11-14.mp4`; 33.7 s, 1280×720 H.264/AAC, approximately 1.4 MB; exported from original with a more efficient bitrate.
+- **Video status:** Available as a local/conversation artifact; **not yet committed to this GitHub repository**.
+- **Presentation:** Fixed camera angle, motor clamped near the power supply, MG996R servo clamped at center of frame, wired ESP32/ESC on the same test area. Provides a clearer, safer demonstration view than the earlier handheld-motor test.
+- **Observations (from individual screen frames, not sample maxima):** At approximately 4 s the channel 1 display indicates 4.999 V / 0.017 A; at approximately 20 s it indicates 4.999 V / 1.286 A; at approximately 28 s it indicates **4.054 V / 5.000 A**, ~20.273 W, with **5.000 A set as the supply current limit**.
+- **Key safety finding:** At the 28 s sampled frame the 5 V output is **current-limited**, and its terminal voltage drops well below the intended 5 V. The reading is the combined load of equipment on that supply, not a separate RS380 motor-current measurement. A loaded/current-limited motor condition cannot safely be assumed to represent normal operation. Investigate motor startup/reversing, binding and shared rail current before more high-throttle tests.
+- **Limitations:** Video cannot prove instantaneous current peaks, exact joystick commands, startup waveform, radio failsafe timing or loaded chassis operation.
+
+## Video 1: initial motor and servo bench demonstration (14 November 2026)
 
 - **Original upload:** `Robomek_RC_Car_Motor&Servo_test.mov` (approximately 60 seconds, 1280×720, H.264 video with audio)
 - **Compressed GitHub-ready copy:** `RoboMEK_Motor_Servo_Bench_Demo_2026-11-14.mp4` (540p, approximately 1.3 MB; exported from the original recording)
