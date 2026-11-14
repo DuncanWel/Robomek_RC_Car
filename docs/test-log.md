@@ -22,6 +22,8 @@
 | Pending | Battery/BMS and untethered power | NOT TESTED | Safety review first |
 | Pending | Installed servo steering linkage | NOT TESTED | Mechanical limits unknown |
 
+| 14 Nov | Bench demo video reviewed | EVIDENCE | ~60 s recording shows assembled bench test. One frame around 45 s shows CH1 ~4.999 V, 1.368 A, 6.841 W; one reading only, not motor peak. Video not yet uploaded to repository. |
+
 ## Future test record template
 
 ```text
