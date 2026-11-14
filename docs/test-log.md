@@ -36,6 +36,8 @@
 
 | 14 Nov | Unexpected servo motion at 6 V | USER-REPORTED | Steering servo moved in response to throttle transitions near neutral when bench supply was set to 6 V, but not at 5 V. Cause not yet isolated. Possibilities include shared-supply/ground disturbances or PWM/signal interference under changed motor operating conditions; 6 V is not inherently above MG996R nominal operating voltage. |
 
+| 14 Nov | 6 V ESC-off isolation test | PASS (user observation) | Servo did not move when joystick throttle was changed at 6 V with ESC power off. Unexpected servo motion had occurred at 6 V with powered ESC/motor; causation narrowed to powered motor branch, exact coupling undetermined. |
+
 ## Future test record template
 
 ```text
