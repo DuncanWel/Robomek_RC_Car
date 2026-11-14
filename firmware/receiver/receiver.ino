@@ -1,7 +1,6 @@
-// RoboMEK receiver — user-reported working dual-control snapshot, 2026-11-14
-// MG996R servo GPIO13; bidirectional brushed ESC GPIO14.
-// ESC motor and servo were both observed working on a shared bench supply.
-// Motor failsafe has NOT yet been experimentally verified.
+// RoboMEK receiver — 2026-11-14 user-submitted 25us/loop throttle ramp test snapshot
+// ESP-NOW, MG996R servo GPIO13, brushed ESC GPIO14.
+// Bench video shows stable ~4.999 V in sampled PSU frames; short spikes are not ruled out.
 #include <WiFi.h>
 #include <esp_now.h>
 #include <ESP32Servo.h>
@@ -10,13 +9,14 @@ const int servoPin = 13;
 Servo myServo;
 
 const int motorPin = 14;
-Servo myMotor;
+Servo escPulse;
 
 unsigned long lastMsgReceived = 0;
 const unsigned long signalLossLimit = 500;
 
 int steering = 0;
 int throttle = 0;
+int currentMotorSpeed = 1500;
 
 struct ControlData {
   int steering;
@@ -49,8 +49,9 @@ void setup() {
   delay(1000);
 
   myServo.attach(servoPin);
-  myMotor.setPeriodHertz(50);
-  myMotor.attach(motorPin, 1000, 2000);
+  escPulse.setPeriodHertz(50);
+  escPulse.attach(motorPin, 1000, 2000);
+  escPulse.writeMicroseconds(1500);
 
   WiFi.mode(WIFI_STA);
 
@@ -68,6 +69,7 @@ void setup() {
 
   esp_now_register_recv_cb(onDataReceive);
 
+
   Serial.println("Receiver ready!");
 }
 
@@ -84,21 +86,29 @@ void loop() {
   if (millis() - lastMsgReceived >= signalLossLimit) {
     steering = 0;
     throttle = 0;
+    currentMotorSpeed = 1500;
   }
 
   int servoAngle = map(steering, -100, 100, 45, 135);
-  int motorSpeed = map(throttle, -100, 100, 1000, 2000);
+  int targetMotorSpeed = map(throttle, -100, 100, 1000, 2000);
+
+  currentMotorSpeed += rate(targetMotorSpeed, currentMotorSpeed);
 
   Serial.print("Throttle: ");
   Serial.print(throttle);
   Serial.print(" | motorSpeed: ");
-  Serial.print(motorSpeed);
+  Serial.print(currentMotorSpeed);
   Serial.print(" | Steering: ");
   Serial.print(steering);
   Serial.print(" | servoAngle: ");
   Serial.println(servoAngle);
   myServo.write(servoAngle);
-  myMotor.writeMicroseconds(motorSpeed);
+  escPulse.writeMicroseconds(currentMotorSpeed);
 
   delay(50);
+}
+
+int rate(int target, int current) {
+  int change = target - current;
+  return constrain(change, -25, 25);
 }
