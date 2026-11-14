@@ -7,7 +7,8 @@
 - MG996R powered externally from a suitable regulated **5–6 V** supply; it draws more current than ESP32 3V3 can provide.
 - MG996R **brown ground and receiver ESP32 GND connected**; this fixed erratic motion and enabled steering.
 - Keysight EDU36311A triple-output bench supply shown in test photos. Supply reading alone does not establish load identity or servo current spikes.
-- ESC / RS380 **not yet energized together in a verified run**.
+- On **14 November**, ESC/RS380 motor and MG996R were operated together on a shared bench output, with bidirectional motion and radio loss fail-safe reported by the project member. This confirms functional bench control, **not** loaded current capability.
+- A **second video** captured the 5 V/5 A Keysight channel at approximately **4.054 V and 5.000 A around 28 s** (set point 5 V; current limit 5 A). This is an observed current-limited voltage sag and must be resolved before relying on this power arrangement.
 
 ## Proposed final vehicle architecture (design, not yet validated)
 
@@ -30,6 +31,12 @@ flowchart TD
 Transmitter is a physically separate controller requiring its **own** regulated supply.
 
 A single buck converter for ESP32 and servo is feasible only if voltage transients and current draw are measured and acceptable. An independent servo rail with correct common ground is another option.
+
+## Power limitation observed on 14 November
+
+The shared 5 V bench output was measured at approximately 4.999 V and 1.286 A in one sampled frame, but fell to **4.054 V / 5.000 A** in another. The ESC's supplied minimum input voltage is 4.8 V, so that observed supply sag was **below its specified operating range**. The MCU receiver was USB-powered during earlier bench tests, but the servo and ESC shared output. The PSU display does not distinguish motor current from servo current.
+
+**Immediate action:** Do not run prolonged high-current tests on the sagging shared rail; return the motor to neutral and power down if the supply enters current limit. Assess motor load and connections. For future testing, use a suitably rated motor power source and regulated servo power, **with shared signal ground** and appropriate isolation. Do not arbitrarily raise the voltage or current limit without checking device and wiring ratings.
 
 ## Before energizing the ESC
 
