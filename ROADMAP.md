@@ -15,7 +15,8 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 
 ## Milestone 1 — motor bench test (NEXT)
 
-- [ ] Identify actual ESC model, full input voltage rating, BEC rating and arming protocol.
+- [x] Record supplied ESC listing: 4.8–8.4 V input, 10 A continuous, 15 A peak <5 s, 6 V 1 A BEC.
+- [ ] Verify actual ESC physical module, neutral pulse, arming/reverse protocol and polarity.
 - [ ] Check full-charge voltage of battery and whether it is compatible with ESC.
 - [ ] Inspect ESC solder joints, polarity, current-limited PSU settings and ground connection.
 - [ ] Secure RS380 motor before applying any power; keep rotating parts clear.
