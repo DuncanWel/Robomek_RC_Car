@@ -28,7 +28,9 @@ Baseline: **13 November 2026**. Target: working car before Christmas 2026.
 - [x] Test forward and reverse motor rotation on bench.
 - [x] Test **actual motor stop on radio loss** under bench conditions (reported successful 14 Nov; stop latency not measured).
 - [ ] Document neutral at center explicitly, measure motor stopping time, and re-test after mounting and under load.
-- [ ] Record current, voltage, firmware versions and test results.
+- [x] Document 14 Nov bench readings including a 5 A current-limit event and 4.054 V sag.
+- [ ] Investigate the observed 5 A current-limit event; isolate motor and servo supply measurements and eliminate voltage sag before mobile integration.
+- [ ] Record firmware versions, sustained/starting current, measured peaks and repeated safe test results.
 
 **Acceptance:** Motor responds to transmitter (**achieved**) and stops on radio loss (**bench test reported passed**); center/under-load verification and stop latency remain.
 
