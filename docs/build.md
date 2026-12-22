@@ -24,7 +24,8 @@ Throttle has to stay centred for 400 ms to arm. The ESC command ramps up by 30 �
 ## What I tested
 
 - **November.** The servo kept moving even with a fixed 90° command. Connecting the grounds sorted that out. I tested both motor directions and switched the controller off to check the failsafe. The motor stopped and the steering centred. I tested those on the earlier bench sketch.
-- **December.** With the receiver and servo on the 5 V bench supply I saw about 0.03 A at idle and up to 0.75 A while steering. On the car I had brownout resets and swapped the receiver. Steering and throttle together are still unreliable under load.
+- **December.** With the receiver and servo on the 5 V bench supply I saw about 0.03 A at idle and up to 0.75 A while steering. On the car I had brownout resets and swapped the receiver.
+- **First race.** I drove the car with the original race settings. After the race I raised the throttle limit in the receiver firmware. The car then struggled to pull away and I couldn’t reliably steer and accelerate together. I measured 3.5–4 V at the ESC input under load.
 
 I removed the BMS during troubleshooting. The pack later measured 4.7 V across both cells. Keep that pack disconnected and don’t recharge it. I’d repeat the combined test with a protected supply and compare the ESC input and servo rail while logging both stick values at 115200 baud.
 

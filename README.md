@@ -15,13 +15,11 @@ The part I like most is the drivetrain. I mounted the motor sideways just in fro
 
 <img src="photos/drivetrain.jpg" width="480" alt="Motor pinion meshing with the large gear on the printed rear axle">
 
-## Testing
+## Race day
 
-On the bench I tested steering, forward and reverse. When I switched off the controller, the motor stopped and the steering centred.
+I drove the car in the first race. Afterwards I wanted a bit more speed, so I raised the throttle limit in the receiver code. That’s when the car started struggling to pull away and I had trouble steering and accelerating at the same time.
 
-The car struggled to pull away under its own weight. I measured **3.5–4 V at the ESC input** under load, and the 2S battery pack read **4.7 V** afterwards. I’d repeat the test with a protected replacement pack before deciding whether to change the gear ratio.
-
-I also had trouble steering and accelerating at the same time. I haven’t confirmed whether the voltage drop caused that.
+During troubleshooting I measured **3.5–4 V at the ESC input** under load. The 2S pack read **4.7 V** afterwards. I haven’t pinned down what caused the failure.
 
 ## Code and measurements
 
