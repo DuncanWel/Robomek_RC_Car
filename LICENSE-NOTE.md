@@ -1,3 +1,3 @@
-# Team contributions
+# Licence
 
-This is a private project by four RoboMEK members. We haven't chosen an open-source licence. Please agree on publication and credit with the team before sharing code, photos, CAD files or other project material outside the group.
+I built this car and controller as part of RoboMEK. This repository is private and I haven’t chosen an open-source licence. Please ask me before sharing the code, photos or other project files.

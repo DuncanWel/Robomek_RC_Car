@@ -1,6 +1,6 @@
 # RoboMEK RC car
 
-Four of us built this RC car in RoboMEK during my first semester at OsloMet. I started out working on the handheld controller and the wireless link. I ended up building the chassis, steering linkage and rear drivetrain as well.
+I built this RC car and its handheld controller myself during my first semester at OsloMet as part of RoboMEK. I started with the controller and the ESP-NOW link, then wrote the receiver firmware, printed and assembled the chassis, steering and drivetrain, and rebuilt the battery pack from scratch.
 
 <p>
   <img src="photos/car.jpg" width="49%" alt="Assembled RC car with the steering linkage and rear drive exposed">
