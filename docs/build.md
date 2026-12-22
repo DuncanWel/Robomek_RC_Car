@@ -9,7 +9,9 @@
 | Car | 13 | MG996R signal |
 | Car | 14 | Brushed ESC signal, RS380 motor |
 
-Both joysticks run off 3.3 V. The servo has its own 5 V feed. The receiver, servo supply and ESC signal share ground. I left the red BEC lead disconnected.
+Both joysticks run off 3.3 V. On the car I powered the MG996R from the receiver ESP32-S3’s `3V3` pin. GPIO13 carries the steering signal. The receiver, servo supply and ESC signal share ground. I left the red BEC lead disconnected.
+
+That put the servo below [TowerPro’s 4.8–6.6 V operating range](https://towerpro.com.tw/product/mg996R/). I’d use a separate regulated 5 V supply rated for the servo’s peak current before testing again.
 
 ## Firmware
 
@@ -22,7 +24,7 @@ Throttle has to stay centred for 400 ms to arm. The ESC command ramps up by 30 �
 ## What I tested
 
 - **November.** The servo kept moving even with a fixed 90° command. Connecting the grounds sorted that out. I tested both motor directions and switched the controller off to check the failsafe. The motor stopped and the steering centred. I tested those on the earlier bench sketch.
-- **December.** With the receiver and servo on the bench supply I saw about 0.03 A at idle and up to 0.75 A while steering. On the car I had brownout resets and swapped the receiver. Steering and throttle together are still unreliable under load.
+- **December.** With the receiver and servo on the 5 V bench supply I saw about 0.03 A at idle and up to 0.75 A while steering. On the car I had brownout resets and swapped the receiver. Steering and throttle together are still unreliable under load.
 
 I removed the BMS during troubleshooting. The pack later measured 4.7 V across both cells. Keep that pack disconnected and don’t recharge it. I’d repeat the combined test with a protected supply and compare the ESC input and servo rail while logging both stick values at 115200 baud.
 
