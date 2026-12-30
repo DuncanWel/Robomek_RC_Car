@@ -15,11 +15,15 @@ That put the servo below [TowerPro’s 4.8–6.6 V operating range](https://towe
 
 ## Firmware
 
-I used the Arduino ESP32 core and ESP32Servo on the receiver. The transmitter sends two signed integers from −100 to 100 roughly every 100 ms. Change `receiverMAC` if you swap the receiver.
+I used the Arduino ESP32 core and ESP32Servo on the receiver. The current sketches use the Arduino ESP32 3.x receive-callback API; install a compatible ESP32Servo release. The original exact library versions weren’t recorded.
+
+The transmitter sends two signed 32-bit integers (steering, then throttle) from −100 to 100 roughly every 100 ms. The receiver checks the sender MAC, packet size and command range before accepting a packet. MAC filtering prevents accidental cross-control; it is not cryptographic authentication.
+
+Enter the receiver’s station MAC in `receiverMAC` in the controller sketch and the controller’s station MAC in `transmitterMAC` in the car sketch. Both now use zero-byte placeholders until configured. Each board prints its own station MAC at 115200 baud after entering Wi-Fi station mode. Joystick minimum, centre and maximum ADC values can be adjusted separately in the transmitter sketch if calibration is needed.
 
 The December sketch centres the steering at 90° and commands 75° to 120°. I gave it more travel on the right because it barely turned that way. Those angles are at the servo horn.
 
-Throttle has to stay centred for 400 ms to arm. The ESC command ramps up by 30 µs per loop, with limits of 1150 and 1850 µs. After 500 ms without a valid packet the receiver centres the steering, sends 1500 µs and disarms.
+Throttle has to stay centred for 400 ms to arm. The December sketch ramped the ESC command by 30 µs per 20 ms loop. The publication revision uses an elapsed-time ramp of up to 1500 µs/s, with limits of 1150 and 1850 µs. After 500 ms without a valid packet the receiver centres the steering, sends 1500 µs and disarms. The publication revision has not yet been retested on the physical car.
 
 ## What I tested
 

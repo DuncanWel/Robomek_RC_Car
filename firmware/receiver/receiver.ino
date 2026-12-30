@@ -13,11 +13,16 @@ static_assert(LOW_DEG >= 0 && LOW_DEG < CENTRE_DEG &&
 
 constexpr int NEUTRAL_US = 1500;
 constexpr int LIMIT_US = 350;  // 1150–1850 us at full stick travel
-constexpr int STEP_US = 30;    // Maximum increase per loop
+constexpr int RAMP_US_PER_SECOND = 1500;  // 30 us per 20 ms nominal loop
+constexpr uint32_t MAX_RAMP_INTERVAL_MS = 50;  // Avoid catch-up jumps after stalls
 constexpr int DEADZONE = 3;
 constexpr uint32_t TIMEOUT_MS = 500;
 constexpr uint32_t ARM_MS = 400;
 static_assert(LIMIT_US > 0 && LIMIT_US <= 500, "Invalid ESC travel");
+
+// Set to the controller board's Wi-Fi station MAC before uploading.
+const uint8_t transmitterMAC[] = {0, 0, 0, 0, 0, 0};
+const uint8_t unsetMAC[] = {0, 0, 0, 0, 0, 0};
 
 Servo steeringServo, esc;
 struct ControlData { int32_t steering, throttle; };
@@ -25,7 +30,7 @@ static_assert(sizeof(ControlData) == 8, "Check transmitter layout");
 struct Sample { ControlData cmd; uint32_t at; };
 QueueHandle_t inbox = nullptr;
 bool armed = false, holding = false, linked = false;
-uint32_t lastRx = 0, neutralSince = 0;
+uint32_t lastRx = 0, neutralSince = 0, lastRamp = 0;
 int pulse = NEUTRAL_US, steer = 0, throttle = 0;
 
 int steeringAngle(int input) {
@@ -36,7 +41,8 @@ int steeringAngle(int input) {
 }
 
 void onDataReceive(const esp_now_recv_info_t *info, const uint8_t *data, int len) {
-  if (!data || len != sizeof(ControlData)) return;
+  if (!info || !info->src_addr || !data || len != sizeof(ControlData)) return;
+  if (memcmp(info->src_addr, transmitterMAC, sizeof transmitterMAC) != 0) return;
   Sample s;
   memcpy(&s.cmd, data, sizeof(ControlData));
   if (s.cmd.steering < -100 || s.cmd.steering > 100 ||
@@ -66,9 +72,14 @@ void setup() {
   inbox = xQueueCreate(1, sizeof(Sample));
   if (!inbox) failStop("Queue creation failed");
   if (!WiFi.mode(WIFI_STA)) failStop("WiFi failed");
+  Serial.print("Receiver station MAC: ");
+  Serial.println(WiFi.macAddress());
+  if (memcmp(transmitterMAC, unsetMAC, sizeof transmitterMAC) == 0)
+    failStop("Set transmitterMAC before use");
   if (esp_now_init() != ESP_OK) failStop("ESP-NOW failed");
   if (esp_now_register_recv_cb(onDataReceive) != ESP_OK)
     failStop("Callback registration failed");
+  lastRamp = millis();
   Serial.println("Ready. Centre throttle to arm.");
 }
 
@@ -76,6 +87,10 @@ void loop() {
   Sample s;
   bool fresh = xQueueReceive(inbox, &s, 0) == pdTRUE;
   uint32_t now = millis();
+  uint32_t elapsed = now - lastRamp;
+  lastRamp = now;
+  if (elapsed > MAX_RAMP_INTERVAL_MS) elapsed = MAX_RAMP_INTERVAL_MS;
+  const int step = RAMP_US_PER_SECOND * elapsed / 1000;
   if (linked && uint32_t(now - lastRx) >= TIMEOUT_MS) {
     linked = armed = holding = false;
     steer = throttle = 0;
@@ -103,7 +118,7 @@ void loop() {
   else if (abs(target - NEUTRAL_US) < abs(pulse - NEUTRAL_US))
     pulse = target;
   else
-    pulse += constrain(target - pulse, -STEP_US, STEP_US);
+    pulse += constrain(target - pulse, -step, step);
 
   esc.writeMicroseconds(pulse);
   int angle = steeringAngle(steer);
